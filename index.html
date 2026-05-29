@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山田司法書士事務所 | 相続・不動産登記・成年後見</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Zen+Old+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #1c1c1c;
+  --ink-mid:    #4a4a4a;
+  --ink-light:  #7a7a7a;
+  --paper:      #f7f4ef;
+  --paper-mid:  #ede9e1;
+  --white:      #fdfcfa;
+  --navy:       #192840;
+  --navy-mid:   #243650;
+  --navy-light: #2e4468;
+  --gold:       #a8895a;
+  --gold-light: #c4a878;
+  --gold-pale:  #e8dcc8;
+  --serif-ja:   'Zen Old Mincho', serif;
+  --serif-en:   'Cormorant Garamond', serif;
+  --sans:       'Noto Sans JP', sans-serif;
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif-ja);
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--paper-mid); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ══ HEADER ══ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(247,244,239,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(168,137,90,0.18);
+  transition: box-shadow 0.3s;
+}
+.site-header.scrolled { box-shadow: 0 2px 24px rgba(25,40,64,0.08); }
+
+.header-logo { display: flex; flex-direction: column; gap: 1px; }
+.header-logo-en {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.header-logo-ja {
+  font-family: var(--serif-ja);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--navy);
+  letter-spacing: 0.1em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.header-nav a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--ink-mid);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s;
+}
+.header-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-out);
+}
+.header-nav a:hover { color: var(--navy); }
+.header-nav a:hover::after { width: 100%; }
+.header-cta {
+  padding: 10px 24px !important;
+  background: var(--navy) !important;
+  color: var(--white) !important;
+  font-family: var(--sans) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.15em !important;
+}
+.header-cta::after { display: none !important; }
+.header-cta:hover { background: var(--navy-light) !important; }
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--navy) 0%, #0f1e30 55%, #162235 100%);
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 119px, rgba(168,137,90,0.05) 120px),
+    repeating-linear-gradient(0deg,  transparent, transparent 119px, rgba(168,137,90,0.03) 120px);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(15,30,48,0.85), transparent);
+}
+
+/* 装飾円 */
+.hero-circle {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,137,90,0.5);
+  pointer-events: none;
+  animation: circlePulse 4s ease-in-out infinite;
+}
+.hero-circle::before {
+  content: '';
+  position: absolute;
+  inset: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,137,90,0.3);
+}
+.hero-circle::after {
+  content: '';
+  position: absolute;
+  inset: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,137,90,0.12) 0%, transparent 70%);
+}
+@keyframes circlePulse {
+  0%, 100% { transform: translateY(-50%) scale(1);    opacity: 1; }
+  50%       { transform: translateY(-50%) scale(0.82); opacity: 0.5; }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 120px 60px 100px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: heroFadeUp 1s var(--ease-out) 0.3s forwards;
+}
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-eyebrow-text {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--serif-ja);
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: heroFadeUp 1s var(--ease-out) 0.5s forwards;
+}
+.hero-title span {
+  display: block;
+  font-family: var(--serif-en);
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.hero-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  line-height: 2;
+  max-width: 460px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: heroFadeUp 1s var(--ease-out) 0.7s forwards;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  animation: heroFadeUp 1s var(--ease-out) 0.9s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  transition: background 0.3s, color 0.3s;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border: 1px solid rgba(168,137,90,0.5);
+  color: rgba(255,255,255,0.75);
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-secondary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* スクロールインジケーター */
+.scroll-indicator {
+  position: absolute;
+  right: 60px;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  opacity: 0;
+  animation: heroFadeIn 1s ease 1.4s forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: var(--gold);
+  transform-origin: top;
+  animation: scrollGrow 2s ease-in-out infinite;
+}
+@keyframes scrollGrow {
+  0%        { transform: scaleY(0); opacity: 0; }
+  30%, 70%  { transform: scaleY(1); opacity: 1; }
+  100%      { transform: scaleY(0); opacity: 0; transform-origin: bottom; }
+}
+.scroll-text {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFadeIn { to { opacity: 1; } }
+
+/* ══ PHILOSOPHY STRIP ══ */
+.philosophy-strip {
+  background: var(--navy);
+  padding: 56px 0;
+  position: relative;
+}
+.philosophy-strip::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.philosophy-strip::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.philosophy-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding: 0 60px;
+}
+.philosophy-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.philosophy-num {
+  font-family: var(--serif-en);
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.philosophy-unit {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.philosophy-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+}
+.philosophy-divider {
+  width: 1px;
+  height: 60px;
+  background: rgba(168,137,90,0.2);
+}
+
+/* ══ 共通セクション ══ */
+.section { padding: 100px 0; }
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+.section-header { margin-bottom: 60px; }
+.section-en {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-en::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-ja {
+  font-family: var(--serif-ja);
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+}
+
+/* ══ SERVICE ══ */
+.service-section { background: var(--white); }
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--paper-mid);
+  border: 1px solid var(--paper-mid);
+}
+.service-card {
+  background: var(--white);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--gold);
+  transition: width 0.5s var(--ease-out);
+}
+.service-card:hover { background: var(--paper); }
+.service-card:hover::after { width: 100%; }
+
+.service-number {
+  font-family: var(--serif-en);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.service-number::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--paper-mid);
+}
+.service-title {
+  font-family: var(--serif-ja);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--navy);
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.service-desc {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.9;
+}
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+.service-tag {
+  padding: 4px 12px;
+  background: var(--paper-mid);
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--ink-mid);
+  letter-spacing: 0.05em;
+}
+
+/* ══ STRENGTH ══ */
+.strength-section { background: var(--paper); }
+
+.strength-intro {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 2;
+  margin-bottom: 48px;
+  max-width: 600px;
+}
+.strength-list { display: flex; flex-direction: column; }
+.strength-item {
+  display: flex;
+  gap: 28px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--paper-mid);
+  align-items: flex-start;
+  transition: padding-left 0.3s;
+}
+.strength-item:first-child { border-top: 1px solid var(--paper-mid); }
+.strength-item:hover { padding-left: 8px; }
+
+.strength-item-num {
+  font-family: var(--serif-en);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold-pale);
+  line-height: 1;
+  min-width: 44px;
+  margin-top: 2px;
+}
+.strength-item-title {
+  font-family: var(--serif-ja);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--navy);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.strength-item-text {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.9;
+}
+
+/* ══ FLOW ══ */
+.flow-section {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+.flow-section::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,137,90,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+.flow-section .section-en  { color: var(--gold-light); }
+.flow-section .section-ja  { color: var(--white); }
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+}
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: calc(10% + 20px);
+  right: calc(10% + 20px);
+  height: 1px;
+  background: rgba(168,137,90,0.35);
+  z-index: 0;
+}
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+.flow-num {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(168,137,90,0.4);
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif-en);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.flow-step:hover .flow-num {
+  background: rgba(168,137,90,0.12);
+  border-color: var(--gold);
+}
+.flow-step-title {
+  font-family: var(--serif-ja);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.flow-step-text {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.8;
+}
+
+/* ══ CTA ══ */
+.cta-section {
+  background: var(--paper-mid);
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+}
+.cta-left {
+  padding: 72px 60px;
+  border-right: 1px solid var(--paper-mid);
+}
+.cta-left .section-ja { font-size: 26px; margin-bottom: 24px; }
+.cta-text {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 2;
+  margin-bottom: 36px;
+}
+.cta-right {
+  background: var(--navy);
+  padding: 72px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.cta-contact-item {
+  border-bottom: 1px solid rgba(168,137,90,0.15);
+  padding-bottom: 24px;
+}
+.cta-contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+.cta-contact-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.cta-contact-value {
+  font-family: var(--serif-en);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.cta-contact-sub {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  margin-top: 4px;
+}
+.cta-form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 40px;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  margin-top: 8px;
+  align-self: flex-start;
+  border: 1px solid var(--gold);
+  transition: background 0.3s, color 0.3s;
+}
+.cta-form-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ══ FOOTER ══ */
+.site-footer {
+  background: #0f1a28;
+  padding: 48px 60px 32px;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(168,137,90,0.12);
+}
+.footer-logo-en {
+  font-family: var(--serif-en);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.footer-logo-ja {
+  font-family: var(--serif-ja);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.1em;
+}
+.footer-info {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  line-height: 2;
+  text-align: right;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em;
+}
+.footer-nav { display: flex; gap: 28px; }
+.footer-nav a {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+.footer-nav a:hover { color: var(--gold); }
+
+/* ══ REVEAL ══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 960px) {
+  .site-header { padding: 0 24px; }
+  .header-nav { display: none; }
+  .hero-inner { padding: 100px 32px 80px; }
+  .container { padding: 0 32px; }
+  .section { padding: 72px 0; }
+  .service-grid { grid-template-columns: 1fr 1fr; }
+  .flow-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .flow-steps::before { display: none; }
+  .cta-inner { grid-template-columns: 1fr; }
+  .cta-left { border-right: none; border-bottom: 1px solid var(--paper-mid); padding: 48px 32px; }
+  .cta-right { padding: 48px 32px; }
+  .philosophy-divider { display: none; }
+  .footer-top { flex-direction: column; gap: 24px; }
+  .footer-info { text-align: left; }
+}
+@media (max-width: 640px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .flow-steps { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .site-footer { padding: 40px 24px 28px; }
+  .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="header-logo">
+    <div class="header-logo-en">Yamada Judicial Scrivener Office</div>
+    <div class="header-logo-ja">山田司法書士事務所</div>
+  </div>
+  <nav class="header-nav">
+    <a href="#service">業務内容</a>
+    <a href="#strength">事務所の強み</a>
+    <a href="#flow">ご相談の流れ</a>
+    <a href="#contact">事務所概要</a>
+    <a href="#contact" class="header-cta">無料相談予約</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <div class="hero-eyebrow-text">Yamada Judicial Scrivener Office — Since 2008</div>
+    </div>
+    <h1 class="hero-title">
+      <span>Your trusted legal partner</span>
+      大切な財産と未来を、<br>法律の力で守ります。
+    </h1>
+    <p class="hero-desc">
+      相続・不動産登記・成年後見など、人生の大切な場面に寄り添い、
+      丁寧でわかりやすいご説明を心がけています。
+      初回相談は無料です。お気軽にご連絡ください。
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談を予約する</a>
+      <a href="#service" class="btn-secondary">業務内容を見る</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY STRIP -->
+<div class="philosophy-strip">
+  <div class="philosophy-inner">
+    <div class="philosophy-item reveal">
+      <div class="philosophy-num">16</div>
+      <div class="philosophy-unit">Years</div>
+      <div class="philosophy-label">開業からの年数</div>
+    </div>
+    <div class="philosophy-divider"></div>
+    <div class="philosophy-item reveal reveal-delay-1">
+      <div class="philosophy-num">12,00</div>
+      <div class="philosophy-unit">Cases</div>
+      <div class="philosophy-label">累計相談件数</div>
+    </div>
+    <div class="philosophy-divider"></div>
+    <div class="philosophy-item reveal reveal-delay-2">
+      <div class="philosophy-num">98</div>
+      <div class="philosophy-unit">%</div>
+      <div class="philosophy-label">累計相談件数</div>
+    </div>
+    <div class="philosophy-divider"></div>
+    <div class="philosophy-item reveal reveal-delay-3">
+      <div class="philosophy-num">0</div>
+      <div class="philosophy-unit">Yen</div>
+      <div class="philosophy-label">累計相談件数</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE -->
+<section class="service-section section" id="service">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-en">Practice Areas</div>
+      <h2 class="section-ja">主な業務内容</h2>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <div class="service-title">相続登記・<br>相続手続き</div>
+      <p class="service-desc">2024年4月より相続登記が義務化されました。放置すると過料のリスクも。早めのご相談を推奨しています。遺産分割協議書の作成から登記申請まで、ワンストップでサポートします。</p>
+      <div class="service-tags">
+        <span class="service-tag">遺産分割</span>
+        <span class="service-tag">相続放棄</span>
+        <span class="service-tag">遺言書作成</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-number">02</div>
+      <div class="service-title">不動産登記</div>
+      <p class="service-desc">売買・贈与・住宅ローン完済時の抵当権抹消など、不動産に関わるあらゆる登記手続きに対応しています。不動産会社・金融機関との連携もスムーズに行います。</p>
+      <div class="service-tags">
+        <span class="service-tag">所有権移転</span>
+        <span class="service-tag">抵当権設定</span>
+        <span class="service-tag">住所変更</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-number">03</div>
+      <div class="service-title">成年後見・<br>任意後見</div>
+      <p class="service-desc">認知症・知的障害などにより判断能力が低下した方の財産管理・身上保護をサポート。将来に備えた任意後見契約の作成もお任せください。</p>
+      <div class="service-tags">
+        <span class="service-tag">法定後見</span>
+        <span class="service-tag">任意後見</span>
+        <span class="service-tag">財産管理</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-number">04</div>
+      <div class="service-title">会社・法人登記</div>
+      <p class="service-desc">会社設立から役員変更・本店移転・解散清算まで、ビジネスのあらゆるステージに対応。税理士・弁護士との連携により、ワンストップでご支援します。</p>
+      <div class="service-tags">
+        <span class="service-tag">会社設立</span>
+        <span class="service-tag">役員変更</span>
+        <span class="service-tag">本店移転</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-number">05</div>
+      <div class="service-title">裁判書類作成・<br>簡裁代理</div>
+      <p class="service-desc">内容証明・支払督促・少額訴訟など、費用を抑えて権利を守りたい方へ。認定司法書士として140万円以下の案件では代理人として対応可能です。</p>
+      <div class="service-tags">
+        <span class="service-tag">内容証明</span>
+        <span class="service-tag">債務整理</span>
+        <span class="service-tag">少額訴訟</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-number">06</div>
+      <div class="service-title">遺言書作成・<br>遺言執行</div>
+      <p class="service-desc">公正証書遺言・自筆証書遺言の作成から、遺言執行者としての手続き代行まで対応。「家族に争ってほしくない」というご要望にしっかり応えます。</p>
+      <div class="service-tags">
+        <span class="service-tag">公正証書遺言</span>
+        <span class="service-tag">遺言執行</span>
+        <span class="service-tag">終活相談</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTH -->
+<section class="section" id="strength" style="background: var(--paper);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-en">Our Strengths</div>
+      <h2 class="section-ja">選ばれる理由</h2>
+    </div>
+    <p class="strength-intro reveal">
+      難しい法律の手続きを、できるだけわかりやすく、
+      安心してお任せいただけるよう努めています。
+      経験と誠実さで、お客様の大切な問題に向き合います。
+    </p>
+    <div class="strength-list">
+      <div class="strength-item reveal">
+        <div class="strength-item-num">01</div>
+        <div>
+          <div class="strength-item-title">初回相談は完全無料</div>
+          <p class="strength-item-text">費用が心配でご相談をためらっていませんか？まずはお気軽にご連絡ください。じっくり状況を伺ったうえで、最善の方法をご提案します。</p>
+        </div>
+      </div>
+      <div class="strength-item reveal reveal-delay-1">
+        <div class="strength-item-num">02</div>
+        <div>
+          <div class="strength-item-title">わかりやすい料金体系</div>
+          <p class="strength-item-text">「あとから費用が増えた」という不安がないよう、事前に明確なお見積もりをご提示します。追加費用が発生する場合は必ずご確認します。</p>
+        </div>
+      </div>
+      <div class="strength-item reveal reveal-delay-2">
+        <div class="strength-item-num">03</div>
+        <div>
+          <div class="strength-item-title">迅速かつ丁寧な対応</div>
+          <p class="strength-item-text">お問い合わせは原則24時間以内にご返信。手続きの進捗も随時ご報告し、「いまどうなっているの?」という不安を感じさせません。</p>
+        </div>
+      </div>
+      <div class="strength-item reveal reveal-delay-3">
+        <div class="strength-item-num">04</div>
+        <div>
+          <div class="strength-item-title">他士業との強固なネットワーク</div>
+          <p class="strength-item-text">税理士・弁護士・土地家屋調査士など、各分野の専門家と連携。複雑な案件も一箇所でまとめて対応できる体制を整えています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow-section section" id="flow">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-en">Consultation Flow</div>
+      <h2 class="section-ja">ご相談の流れ</h2>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-num">01</div>
+        <div class="flow-step-title">お問い合わせ</div>
+        <p class="flow-step-text">電話・メールでご連絡ください。24時間受付中です。</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-num">02</div>
+        <div class="flow-step-title">無料相談</div>
+        <p class="flow-step-text">ご来所またはオンラインで状況を詳しくお聞きします。</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-num">03</div>
+        <div class="flow-step-title">お見積もり提示</div>
+        <p class="flow-step-text">費用と手続きの流れをわかりやすくご説明します。</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-3">
+        <div class="flow-num">04</div>
+        <div class="flow-step-title">手続き開始</div>
+        <p class="flow-step-text">必要書類の収集から申請までをすべて代行します。</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-4">
+        <div class="flow-num">05</div>
+        <div class="flow-step-title">完了・報告</div>
+        <p class="flow-step-text">手続き完了後に書類をお渡しし、内容をご説明します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section" id="contact">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="cta-left">
+        <div class="section-en">Contact</div>
+        <h2 class="section-ja" style="font-size:26px; margin-bottom:24px;">まずは無料相談から</h2>
+        <p class="cta-text">
+          「相談すべきかどうかもわからない」という段階でも構いません。
+          些細なことでもお気軽にお声がけください。
+          お話を伺ったうえで、最善の方法をご提案します。
+        </p>
+        <a href="#" class="btn-primary">オンラインフォームで予約する</a>
+      </div>
+      <div class="cta-right">
+        <div class="cta-contact-item">
+          <div class="cta-contact-label">Phone</div>
+          <div class="cta-contact-value">03-0000-0000</div>
+          <div class="cta-contact-sub">平日 9:00 – 18:00 ／ 土曜 要予約</div>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-label">Email</div>
+          <div class="cta-contact-value" style="font-size:17px;">info@yamada-office.jp</div>
+          <div class="cta-contact-sub">24時間受付 / 翌営業日以内に返信</div>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-label">LINE</div>
+          <div class="cta-contact-value" style="font-size:17px;">@yamada-sihoshoshi</div>
+          <div class="cta-contact-sub">気軽にメッセージをどうぞ</div>
+        </div>
+        <a href="#" class="cta-form-btn">無料相談を予約する →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-en">Yamada Judicial Scrivener Office</div>
+      <div class="footer-logo-ja">山田司法書士事務所</div>
+    </div>
+    <div class="footer-info">
+      〒000-0000 東京都◯◯区◯◯1-2-3 ◯◯ビル3F<br>
+      TEL: 03-0000-0000 ／ FAX: 03-0000-0001<br>
+      受付: 平日9:00〜18:00
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Yamada Judicial Scrivener Office. All rights reserved.</p>
+    <nav class="footer-nav">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">免責事項</a>
+      <a href="#">サイトマップ</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
